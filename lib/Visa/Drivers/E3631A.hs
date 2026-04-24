@@ -1,5 +1,5 @@
 
-module PowerSupply.E3631A where
+module Visa.Drivers.E3631A where
 
 import qualified Visa.Resources as VISA
 
