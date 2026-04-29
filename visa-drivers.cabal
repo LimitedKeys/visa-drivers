@@ -104,3 +104,7 @@ common executables
 executable e3631a
     import:           executables
     main-is:          e3631a.hs
+
+executable tbs2000
+    import:           executables
+    main-is:          tbs2000.hs
