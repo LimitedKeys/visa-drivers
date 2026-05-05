@@ -43,13 +43,17 @@ error s = VISA.query s "SYSTem:ERRor?"
 
 
 -- Apply a voltage 
-apply :: VISA.Session -> Channel -> Value -> Value -> IO (Integer)
-apply s ch v i = VISA.write s msg
+apply :: VISA.Session -> Channel -> Value -> Value -> IO ()
+apply s ch v i = do
+  _ <- VISA.write s msg
+  return ()
   where msg = "APPLy " <> show ch <> " " <> show v <> " " <> show i
 
 -- Enable or Disable ALL device outputs
-output :: VISA.Session -> State -> IO (Integer)
-output s state = VISA.write s msg
+output :: VISA.Session -> State -> IO ()
+output s state = do
+  _ <- VISA.write s msg
+  return ()
   where msg = "OUTPut:STATe " <> (show state)
 
 -- Measure 
@@ -72,17 +76,23 @@ measureI s ch = do
 -- Lower Level commands
 
 -- Select the Channel to use
-instr :: VISA.Session -> Channel -> IO (Integer)
-instr s ch = VISA.write s msg 
+instr :: VISA.Session -> Channel -> IO ()
+instr s ch = do
+  _ <- VISA.write s msg 
+  return ()
   where msg = "INSTrument " <> show ch
 
 -- Set Voltage of the channel
-voltage :: VISA.Session -> Value -> IO (Integer) 
-voltage s v = VISA.write s msg
+voltage :: VISA.Session -> Value -> IO () 
+voltage s v = do 
+  _ <- VISA.write s msg
+  return ()
   where msg = "VOLTage " <> (show v)
 
 -- Set Current of the channel
-current :: VISA.Session -> Value -> IO (Integer)
-current s i = VISA.write s msg
+current :: VISA.Session -> Value -> IO ()
+current s i = do
+  _ <- VISA.write s msg
+  return ()
   where msg = "CURRent " <> (show i)
 

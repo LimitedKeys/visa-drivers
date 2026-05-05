@@ -35,7 +35,7 @@ main = do
   args <- cmdArgs device
 
   VISA.withSession (\s -> do
-    devices <- VISA.find s "*INSTR"
+    devices <- VISA.find s "?*::INSTR"
 
     -- List devices
     if (length devices) == 0

@@ -60,6 +60,7 @@ library
 
     -- Modules exported by the library.
     exposed-modules:  Visa.Drivers.E3631A
+                      Visa.Drivers.TBS2000
 
     -- Modules included in this library but not exported.
     -- other-modules:
@@ -100,6 +101,10 @@ common executables
     default-language: GHC2021
 
     other-extensions: DeriveDataTypeable
+
+executable connected
+    import:           executables
+    main-is:          connected.hs
 
 executable e3631a
     import:           executables
